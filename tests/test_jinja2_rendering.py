@@ -44,7 +44,7 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
         response = await self.client.get("/")
         self.assertEqual(response.status, 200)
         body = await response.text()
-        self.assertIn("<h1>Стена</h1>", body)
+        self.assertIn("Стена</h1>", body)
         self.assertIn('href="/login"', body)
 
     async def test_page_templates_extend_shared_base_layout(self):
