@@ -84,6 +84,9 @@ class AuthenticationIntegrationTests(unittest.IsolatedAsyncioTestCase):
         ), patch(
             "app.server_aiohttp.handlers.base.UserModel.get_by_id",
             new=AsyncMock(return_value={"id": 42, "email": "person@example.test"}),
+        ), patch(
+            "app.server_aiohttp.handlers.base.PostModel.get_posts_by_user",
+            new=AsyncMock(return_value=[]),
         ):
             response = await self.client.post(
                 "/login",
