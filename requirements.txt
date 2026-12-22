@@ -3,7 +3,5 @@ aiohttp_session
 aiohttp_jinja2
 cryptography
 jinja2
-asyncio
 asyncpg
-dotenv
 python-dotenv
