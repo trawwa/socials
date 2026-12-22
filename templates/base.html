@@ -5,58 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111827">
     <title>{% block title %}Socials{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <style>
-        :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f3f5f9; }
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; }
-        a { color: #3157c8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .site-header { background: #111827; color: #fff; }
-        .navbar { width: min(1080px, calc(100% - 32px)); min-height: 64px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 12px 0; }
-        .brand { color: #fff; font-size: 1.15rem; font-weight: 750; letter-spacing: .02em; }
-        .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .nav-links a, .nav-form button { color: #dbe4f3; font-size: .94rem; }
-        .nav-links a[aria-current="page"] { color: #fff; font-weight: 700; }
-        .nav-form { margin: 0; }
-        .nav-form button { border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; }
-        main { width: min(900px, calc(100% - 32px)); margin: 32px auto; }
-        .panel { margin: 18px 0; padding: 22px; border: 1px solid #e1e6ef; border-radius: 14px; background: #fff; box-shadow: 0 5px 20px rgb(22 34 58 / 4%); }
-        h1 { margin-top: 0; font-size: clamp(1.7rem, 4vw, 2.2rem); }
-        h2 { font-size: 1.2rem; }
-        label { display: block; margin: 12px 0 6px; font-weight: 600; }
-        input, textarea { width: 100%; max-width: 560px; padding: 10px 12px; border: 1px solid #cbd3e1; border-radius: 8px; font: inherit; }
-        textarea { display: block; resize: vertical; }
-        button { margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 8px; background: #3157c8; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
-        button:hover { background: #2446aa; }
-        .message-list, .user-list { padding-left: 22px; }
-        .message-list li, .user-list li { margin: 12px 0; }
-        .muted { color: #657189; font-size: .9rem; }
-        .alert { padding: 12px 14px; border-radius: 8px; background: #fff1f0; color: #a12622; }
-        .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; vertical-align: middle; }
-        footer { width: min(900px, calc(100% - 32px)); margin: 48px auto 24px; color: #7a8497; font-size: .85rem; }
-        @media (max-width: 600px) { .navbar { align-items: flex-start; } .nav-links { gap: 12px; } main { margin-top: 22px; } .panel { padding: 16px; } }
+        html, body { min-height: 100%; }
+        body { min-height: 100vh; display: flex; flex-direction: column; background: #f5f7fb; font-family: Inter, system-ui, sans-serif; }
+        .site-main { flex: 1; }
+        .site-footer { padding: 2rem 1.5rem; }
+        .avatar-placeholder { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .avatar-placeholder.is-small { width: 40px; height: 40px; }
+        .avatar-image { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .avatar-image.is-small { width: 40px; height: 40px; }
+        .post-content { overflow-wrap: anywhere; white-space: pre-wrap; }
+        .message-content { overflow-wrap: anywhere; white-space: pre-wrap; }
+        {% block styles %}{% endblock %}
     </style>
     {% block head %}{% endblock %}
 </head>
 <body>
-    <header class="site-header">
-        <nav class="navbar" aria-label="Основная навигация">
-            <a class="brand" href="/">Socials</a>
-            <div class="nav-links">
-                {% if current_user %}
-                    <a href="/">Стена</a>
-                    <a href="/messages">Сообщения</a>
-                    <a href="/friends">Друзья</a>
-                    <a href="/profile">Профиль</a>
-                    <form class="nav-form" action="/logout" method="post"><button type="submit">Выход</button></form>
-                {% else %}
-                    <a href="/login">Войти</a>
-                    <a href="/signup">Регистрация</a>
-                {% endif %}
-            </div>
-        </nav>
-    </header>
-    <main>{% block content %}{% endblock %}</main>
-    <footer>Socials · Общение и публикации</footer>
+    <nav class="navbar is-dark" role="navigation" aria-label="Основная навигация">
+        <div class="navbar-brand">
+            <a class="navbar-item has-text-weight-bold is-size-5" href="/">Socials</a>
+            <a role="button" class="navbar-burger" aria-label="Открыть меню" aria-expanded="false" data-target="socialsNavbar">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+                <span class="is-sr-only">Меню</span>
+            </a>
+        </div>
+        <div id="socialsNavbar" class="navbar-menu">
+            {% if current_user %}
+                <div class="navbar-start">
+                    <a class="navbar-item" href="/">Стена</a>
+                    <a class="navbar-item" href="/messages">Сообщения</a>
+                    <a class="navbar-item" href="/friends">Друзья</a>
+                    <a class="navbar-item" href="/profile">Профиль</a>
+                </div>
+                <div class="navbar-end">
+                    <div class="navbar-item">
+                        <form class="m-0" action="/logout" method="post">
+                            <button class="button is-light is-small" type="submit">Выход</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div class="navbar-end">
+                    <a class="navbar-item" href="/login">Войти</a>
+                    <a class="navbar-item" href="/signup">Регистрация</a>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer site-footer">
+        <div class="content has-text-centered has-text-grey">
+            <p><strong>Socials</strong> · Общение и публикации</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const burgers = Array.from(document.querySelectorAll(".navbar-burger"));
+            burgers.forEach((burger) => {
+                burger.addEventListener("click", () => {
+                    const target = document.getElementById(burger.dataset.target);
+                    burger.classList.toggle("is-active");
+                    target?.classList.toggle("is-active");
+                    burger.setAttribute("aria-expanded", burger.classList.contains("is-active") ? "true" : "false");
+                });
+            });
+        });
+    </script>
 </body>
 </html>
