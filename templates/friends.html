@@ -16,9 +16,9 @@
                             <article class="media">
                                 <div class="media-left">
                                     {% if friend.avatar_url %}
-                                        <figure class="image is-40x40"><img class="is-rounded" src="{{ friend.avatar_url }}" alt=""></figure>
+                                        <figure class="image is-48x48"><img class="is-rounded" src="{{ friend.avatar_url }}" alt=""></figure>
                                     {% else %}
-                                        <div class="avatar-placeholder is-small has-background-link-light has-text-link">{{ (friend.first_name or '?')[:1] | upper }}</div>
+                                        <div class="avatar-placeholder has-background-link-light has-text-link">{{ (friend.first_name or '?')[:1] | upper }}</div>
                                     {% endif %}
                                 </div>
                                 <div class="media-content">
@@ -48,9 +48,9 @@
                             <article class="media">
                                 <div class="media-left">
                                     {% if user.avatar_url %}
-                                        <figure class="image is-40x40"><img class="is-rounded" src="{{ user.avatar_url }}" alt=""></figure>
+                                        <figure class="image is-48x48"><img class="is-rounded" src="{{ user.avatar_url }}" alt=""></figure>
                                     {% else %}
-                                        <div class="avatar-placeholder is-small has-background-link-light has-text-link">{{ (user.first_name or '?')[:1] | upper }}</div>
+                                        <div class="avatar-placeholder has-background-link-light has-text-link">{{ (user.first_name or '?')[:1] | upper }}</div>
                                     {% endif %}
                                 </div>
                                 <div class="media-content">
