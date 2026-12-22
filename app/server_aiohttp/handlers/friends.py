@@ -1,3 +1,5 @@
+import asyncio
+
 import asyncpg
 import aiohttp_jinja2
 from aiohttp import web
@@ -23,7 +25,7 @@ class FriendsView(web.View):
 
     async def _page_context(self, user_id, search=None, error=None):
         pool = self.request.app["db"]._get_pool()
-        users, friends = await __import__("asyncio").gather(
+        users, friends = await asyncio.gather(
             FriendsModel.get_users(pool, user_id, search=search),
             FriendsModel.get_friends(pool, user_id),
         )
