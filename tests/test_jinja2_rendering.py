@@ -44,7 +44,7 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
         response = await self.client.get("/")
         self.assertEqual(response.status, 200)
         body = await response.text()
-        self.assertIn("<h1>Главная</h1>", body)
+        self.assertIn("<h1>Стена</h1>", body)
         self.assertIn('href="/login"', body)
 
     async def test_login_route_renders_email_form_and_last_visit(self):
@@ -66,7 +66,7 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
     async def test_login_stores_database_user_id_in_session(self):
         user = {"id": 73, "password_hash": "stored-hash"}
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.get_by_email",
+            "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=user),
         ), patch(
             "app.server_aiohttp.handlers.base.verify_password",
