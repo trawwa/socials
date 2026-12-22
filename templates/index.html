@@ -2,13 +2,25 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Главная</title>
     </head>
     <body>
         <main>
             <h1>Главная</h1>
-            <a href="/login">Войти</a>
-            <a href="/signup">Зарегистрироваться</a>
+            {% if current_user %}
+                <p>Вы вошли как {{ current_user.email }}.</p>
+                <a href="/profile">Мой профиль</a>
+                {% if current_user.avatar_url %}
+                    <img src="{{ current_user.avatar_url }}" alt="Ваш аватар" width="48" height="48">
+                {% endif %}
+                <form action="/logout" method="post">
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="/login">Войти</a>
+                <a href="/signup">Зарегистрироваться</a>
+            {% endif %}
         </main>
     </body>
 </html>

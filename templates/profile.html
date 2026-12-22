@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профиль — Socials</title>
+</head>
+<body>
+    <main>
+        <h1>Профиль</h1>
+        <section aria-label="Профиль пользователя">
+            <img
+                src="{{ profile_user.avatar_url or '/static/avatars/default.svg' }}"
+                alt="Аватар пользователя"
+                width="160"
+                height="160"
+                style="object-fit: cover; border-radius: 50%;"
+            >
+            <p>{{ profile_user.first_name or '' }} {{ profile_user.last_name or '' }}</p>
+            <p>{{ profile_user.email }}</p>
+        </section>
+
+        <form action="/profile/avatar" method="post" enctype="multipart/form-data">
+            <label for="avatar">Новый аватар (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
+            <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
+            <button type="submit">Загрузить аватар</button>
+        </form>
+        <p><a href="/">На главную</a></p>
+        <form action="/logout" method="post">
+            <button type="submit">Выйти</button>
+        </form>
+    </main>
+</body>
+</html>

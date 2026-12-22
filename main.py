@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 import aiohttp_jinja2
 import jinja2
@@ -18,6 +19,8 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
+
+MAX_AVATAR_SIZE = 5 * 1024 * 1024
 
 
 async def init_db(app: web.Application):
@@ -44,7 +47,12 @@ async def init_db(app: web.Application):
 
 
 def main():
-    app = web.Application()
+    static_dir = Path(__file__).resolve().parent / "static"
+    static_dir.mkdir(parents=True, exist_ok=True)
+
+    app = web.Application(client_max_size=MAX_AVATAR_SIZE + 64 * 1024)
+    app["static_dir"] = static_dir
+    app.router.add_static("/static/", path=static_dir, name="static")
     setup(
         app,
         create_session_storage(
