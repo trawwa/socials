@@ -3,20 +3,38 @@
 {% block title %}Регистрация — Socials{% endblock %}
 
 {% block content %}
-    <section class="panel">
-        <h1>Регистрация</h1>
-        {% if error %}<p class="alert" id="signup-error" role="alert">{{ error }}</p>{% endif %}
-        <form action="/signup" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
-            <label for="first_name">Имя</label>
-            <input id="first_name" name="first_name" type="text" autocomplete="given-name">
-            <label for="last_name">Фамилия</label>
-            <input id="last_name" name="last_name" type="text" autocomplete="family-name">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <label for="password">Пароль</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required>
-            <button type="submit">Зарегистрироваться</button>
-        </form>
-        <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
-    </section>
+<section class="section">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-half">
+                <div class="box">
+                    <h1 class="title has-text-centered">Регистрация</h1>
+                    {% if error %}<div class="notification is-danger is-light" id="signup-error" role="alert">{{ error }}</div>{% endif %}
+                    <form action="/signup" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
+                        <div class="field">
+                            <label class="label" for="first_name">Имя</label>
+                            <div class="control"><input class="input" id="first_name" name="first_name" type="text" autocomplete="given-name" placeholder="Имя"></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="last_name">Фамилия</label>
+                            <div class="control"><input class="input" id="last_name" name="last_name" type="text" autocomplete="family-name" placeholder="Фамилия"></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="email">Email</label>
+                            <div class="control"><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="password">Пароль</label>
+                            <div class="control"><input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Пароль" required></div>
+                        </div>
+                        <div class="field">
+                            <div class="control"><button class="button is-primary is-fullwidth" type="submit">Зарегистрироваться</button></div>
+                        </div>
+                    </form>
+                    <p class="has-text-centered mt-4">Уже есть аккаунт? <a href="/login">Войти</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
