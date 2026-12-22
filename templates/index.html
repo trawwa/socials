@@ -43,7 +43,7 @@
                                         <p>{{ post.message }}</p>
                                         <p>
                                             Автор:
-                                            {{ (post.first_name or '') ~ ' ' ~ (post.last_name or '') | trim }}
+                                            {{ ((post.first_name or '') ~ ' ' ~ (post.last_name or '')) | trim }}
                                         </p>
                                         <time datetime="{{ post.created_at.isoformat() }}">
                                             {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
