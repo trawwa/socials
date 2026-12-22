@@ -59,6 +59,7 @@ class PostModelTests(unittest.IsolatedAsyncioTestCase):
 
         query, user_id, limit = connection.fetch.await_args.args
         self.assertIn("JOIN users u ON p.user_id = u.id", query)
+        self.assertIn("u.avatar_url AS avatar_url", query)
         self.assertIn("WHERE p.user_id = $1", query)
         self.assertIn("ORDER BY p.created_at DESC", query)
         self.assertEqual((user_id, limit), (42, 20))

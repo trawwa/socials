@@ -3,16 +3,32 @@
 {% block title %}Вход — Socials{% endblock %}
 
 {% block content %}
-    <section class="panel">
-        <h1>Вход</h1>
-        {% if last_visit %}<p class="muted" id="last-visit">Последнее посещение: {{ last_visit }}</p>{% endif %}
-        <form action="/login" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required autofocus>
-            <label for="password">Пароль</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
-            <button type="submit">Войти</button>
-        </form>
-        <p>Нет аккаунта? <a href="/signup">Зарегистрироваться</a></p>
-    </section>
+<section class="section">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-half">
+                <div class="box">
+                    <h1 class="title has-text-centered">Вход</h1>
+                    {% if last_visit %}
+                        <p class="has-text-grey is-size-7 has-text-centered mb-4" id="last-visit">Последнее посещение: {{ last_visit }}</p>
+                    {% endif %}
+                    <form action="/login" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
+                        <div class="field">
+                            <label class="label" for="email">Email</label>
+                            <div class="control"><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required autofocus></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="password">Пароль</label>
+                            <div class="control"><input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required></div>
+                        </div>
+                        <div class="field">
+                            <div class="control"><button class="button is-primary is-fullwidth" type="submit">Войти</button></div>
+                        </div>
+                    </form>
+                    <p class="has-text-centered mt-4">Нет аккаунта? <a href="/signup">Зарегистрироваться</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

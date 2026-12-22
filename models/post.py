@@ -40,7 +40,8 @@ class PostModel:
         async with db_pool.acquire() as connection:
             rows = await connection.fetch(
                 """
-                SELECT p.id, p.message, p.created_at, u.first_name, u.last_name
+                SELECT p.id, p.message, p.created_at, u.first_name, u.last_name,
+                       u.avatar_url AS avatar_url
                 FROM posts p
                 JOIN users u ON p.user_id = u.id
                 WHERE p.user_id = $1

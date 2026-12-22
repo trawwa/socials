@@ -3,40 +3,79 @@
 {% block title %}Друзья — Socials{% endblock %}
 
 {% block content %}
-    <h1>Пользователи и друзья</h1>
-    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
-    <section class="panel" aria-labelledby="friends-heading">
-        <h2 id="friends-heading">Мои друзья ({{ friends | length }})</h2>
-        {% if friends %}
-            <ul class="user-list">
-                {% for friend in friends %}
-                    <li>{% if friend.avatar_url %}<img class="avatar" src="{{ friend.avatar_url }}" alt="" width="40" height="40">{% endif %}
-                        {{ ((friend.first_name or '') ~ ' ' ~ (friend.last_name or '')) | trim or friend.email }}
-                        <span class="muted">{{ friend.email }}</span>
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}<p>Пока никого нет в списке друзей.</p>{% endif %}
-    </section>
-    <section class="panel" aria-labelledby="users-heading">
-        <h2 id="users-heading">Найти пользователей</h2>
-        <form action="/friends" method="get">
-            <label for="user-search">Имя, фамилия или email</label>
-            <input id="user-search" name="q" type="search" value="{{ search }}" maxlength="100">
-            <button type="submit">Найти</button>
-            {% if search %}<a href="/friends">Сбросить</a>{% endif %}
-        </form>
-        {% if users %}
-            <ul class="user-list">
-                {% for user in users %}
-                    <li>{% if user.avatar_url %}<img class="avatar" src="{{ user.avatar_url }}" alt="" width="40" height="40">{% endif %}
-                        {{ ((user.first_name or '') ~ ' ' ~ (user.last_name or '')) | trim or user.email }}
-                        <span class="muted">{{ user.email }}</span>
-                        {% if user.is_friend %}<span>Уже в друзьях</span>
-                        {% else %}<form action="/friends" method="post"><input type="hidden" name="friend_id" value="{{ user.id }}"><button type="submit">Добавить в друзья</button></form>{% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}<p>Пользователи не найдены.</p>{% endif %}
-    </section>
+<section class="section">
+    <div class="container">
+        <h1 class="title">Пользователи и друзья</h1>
+        {% if error %}<div class="notification is-danger is-light" role="alert">{{ error }}</div>{% endif %}
+        <div class="columns is-variable is-5">
+            <div class="column is-5">
+                <section class="box" aria-labelledby="friends-heading">
+                    <h2 class="title is-4" id="friends-heading">Мои друзья <span class="tag is-light">{{ friends | length }}</span></h2>
+                    {% if friends %}
+                        {% for friend in friends %}
+                            <article class="media">
+                                <div class="media-left">
+                                    {% if friend.avatar_url %}
+                                        <figure class="image is-48x48"><img class="is-rounded" src="{{ friend.avatar_url }}" alt=""></figure>
+                                    {% else %}
+                                        <div class="avatar-placeholder has-background-link-light has-text-link">{{ (friend.first_name or '?')[:1] | upper }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="media-content">
+                                    <p class="has-text-weight-semibold">{{ ((friend.first_name or '') ~ ' ' ~ (friend.last_name or '')) | trim or friend.email }}</p>
+                                    <p class="is-size-7 has-text-grey">{{ friend.email }}</p>
+                                </div>
+                            </article>
+                            {% if not loop.last %}<hr class="my-3">{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="has-text-grey">Пока никого нет в списке друзей.</p>
+                    {% endif %}
+                </section>
+            </div>
+            <div class="column">
+                <section class="box" aria-labelledby="users-heading">
+                    <h2 class="title is-4" id="users-heading">Найти пользователей</h2>
+                    <form action="/friends" method="get" class="mb-4">
+                        <div class="field has-addons">
+                            <div class="control is-expanded"><input class="input" id="user-search" name="q" type="search" value="{{ search }}" maxlength="100" placeholder="Имя, фамилия или email"></div>
+                            <div class="control"><button class="button is-primary" type="submit">Найти</button></div>
+                        </div>
+                        {% if search %}<a href="/friends" class="is-size-7">Сбросить поиск</a>{% endif %}
+                    </form>
+                    {% if users %}
+                        {% for user in users %}
+                            <article class="media">
+                                <div class="media-left">
+                                    {% if user.avatar_url %}
+                                        <figure class="image is-48x48"><img class="is-rounded" src="{{ user.avatar_url }}" alt=""></figure>
+                                    {% else %}
+                                        <div class="avatar-placeholder has-background-link-light has-text-link">{{ (user.first_name or '?')[:1] | upper }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="media-content">
+                                    <p class="has-text-weight-semibold">{{ ((user.first_name or '') ~ ' ' ~ (user.last_name or '')) | trim or user.email }}</p>
+                                    <p class="is-size-7 has-text-grey">{{ user.email }}</p>
+                                </div>
+                                <div class="media-right">
+                                    {% if user.is_friend %}
+                                        <span class="tag is-success is-light">В друзьях</span>
+                                    {% else %}
+                                        <form action="/friends" method="post">
+                                            <input type="hidden" name="friend_id" value="{{ user.id }}">
+                                            <button class="button is-primary is-small" type="submit">Добавить в друзья</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </article>
+                            {% if not loop.last %}<hr class="my-3">{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="has-text-grey">Пользователи не найдены.</p>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

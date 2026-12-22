@@ -52,7 +52,8 @@ class MessageModel:
                 SELECT m.id, m.sender_id, m.recipient_id, m.text, m.created_at,
                        u.first_name AS sender_first_name,
                        u.last_name AS sender_last_name,
-                       u.email AS sender_email
+                       u.email AS sender_email,
+                       u.avatar_url AS sender_avatar_url
                 FROM messages m
                 JOIN users u ON u.id = m.sender_id
                 WHERE m.recipient_id = $1
@@ -77,7 +78,8 @@ class MessageModel:
                 SELECT m.id, m.sender_id, m.recipient_id, m.text, m.created_at,
                        u.first_name AS recipient_first_name,
                        u.last_name AS recipient_last_name,
-                       u.email AS recipient_email
+                       u.email AS recipient_email,
+                       u.avatar_url AS recipient_avatar_url
                 FROM messages m
                 JOIN users u ON u.id = m.recipient_id
                 WHERE m.sender_id = $1
