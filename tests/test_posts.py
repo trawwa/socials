@@ -9,6 +9,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 from aiohttp_session import get_session, setup
 
+from app.server_aiohttp.handlers.base import session_context_processor
 from app.server_aiohttp.routes.base import setup_routes
 from models.post import PostModel
 from utils.session import create_session_storage
@@ -79,6 +80,7 @@ class PostHTTPIntegrationTests(unittest.IsolatedAsyncioTestCase):
         aiohttp_jinja2.setup(
             self.app,
             loader=jinja2.FileSystemLoader(str(templates)),
+            context_processors=[session_context_processor],
         )
         setup_routes(self.app)
 
