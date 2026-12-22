@@ -49,6 +49,7 @@ class MessageModelTests(unittest.IsolatedAsyncioTestCase):
 
         query, user_id, limit = connection.fetch.await_args.args
         self.assertIn("JOIN users u ON u.id = m.sender_id", query)
+        self.assertIn("u.avatar_url AS sender_avatar_url", query)
         self.assertIn("WHERE m.recipient_id = $1", query)
         self.assertEqual((user_id, limit), (20, 100))
         self.assertEqual(messages[0]["id"], 1)
@@ -62,6 +63,7 @@ class MessageModelTests(unittest.IsolatedAsyncioTestCase):
 
         query, user_id, limit = connection.fetch.await_args.args
         self.assertIn("JOIN users u ON u.id = m.recipient_id", query)
+        self.assertIn("u.avatar_url AS recipient_avatar_url", query)
         self.assertIn("WHERE m.sender_id = $1", query)
         self.assertEqual((user_id, limit), (10, 100))
         self.assertEqual(messages[0]["id"], 2)
