@@ -11,6 +11,7 @@ VENV_DIR="$HOME/.socials-venv"
 PGDATA="$PREFIX/var/lib/socials-postgres"
 PG_LOG="$HOME/.socials-postgres.log"
 APP_LOG="$HOME/.socials-app.log"
+SYSTEM_MARKER="$HOME/.socials-termux-system-ready"
 STATE_DIR="$HOME/.config/socials"
 SECRET_FILE="$STATE_DIR/secret_key"
 DB_NAME="socials"
@@ -41,9 +42,12 @@ fi
 command -v pkg >/dev/null 2>&1 || die "Не найдена команда pkg. Установи актуальный Termux."
 cd "$PROJECT_DIR"
 
-say "Устанавливаю системные зависимости (при первом запуске это займёт время)..."
-pkg update -y
-pkg install -y python postgresql clang pkg-config libffi openssl python-cryptography git curl
+if [[ ! -f "$SYSTEM_MARKER" ]]; then
+    say "Устанавливаю системные зависимости (при первом запуске это займёт время)..."
+    pkg update -y
+    pkg install -y python postgresql clang pkg-config libffi openssl python-cryptography git curl
+    touch "$SYSTEM_MARKER"
+fi
 
 say "Подготавливаю Python-окружение..."
 if [[ ! -x "$VENV_DIR/bin/python" ]]; then
