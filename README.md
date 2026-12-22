@@ -140,13 +140,20 @@ docker compose down -v
 
 ## Тесты
 
-Полный набор unit- и integration-тестов:
+Полный набор unit- и integration-тестов (PostgreSQL-тесты включаются только при `TEST_POSTGRES=1`):
 
 ```bash
+TEST_POSTGRES=1 python -m unittest discover -s tests -v
+```
+
+Windows PowerShell:
+
+```powershell
+$env:TEST_POSTGRES = "1"
 python -m unittest discover -s tests -v
 ```
 
-Для интеграционных тестов с PostgreSQL запустите базу и задайте те же переменные `DB_*`, что указаны выше. CI использует PostgreSQL 16, Python 3.11 и команду выше.
+Перед запуском integration-тестов поднимите PostgreSQL и задайте те же переменные `DB_*`, что указаны выше. Без `TEST_POSTGRES=1` тесты, требующие реальную БД, будут пропущены. CI использует PostgreSQL 16, Python 3.11 и включает этот флаг.
 
 ## Основные маршруты
 
