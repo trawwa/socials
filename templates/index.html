@@ -3,33 +3,62 @@
 {% block title %}Стена — Socials{% endblock %}
 
 {% block content %}
-    <h1>Стена</h1>
-    {% if current_user %}
-        <p class="muted">Вы вошли как {{ current_user.email }}.</p>
-        <section class="panel" aria-labelledby="create-post-heading">
-            <h2 id="create-post-heading">Новая публикация</h2>
-            <form action="/posts" method="post">
-                <label for="post-message">Текст публикации</label>
-                <textarea id="post-message" name="message" rows="4" maxlength="{{ max_post_length }}" required></textarea>
-                <button type="submit">Опубликовать</button>
-            </form>
-        </section>
-        <section class="panel" id="wall" aria-labelledby="wall-heading">
-            <h2 id="wall-heading">Моя стена</h2>
-            {% if posts %}
-                <ol class="message-list">
+<section class="section">
+    <div class="container">
+        <h1 class="title">Стена</h1>
+        {% if current_user %}
+            <p class="subtitle is-6 has-text-grey">Вы вошли как {{ current_user.email }}.</p>
+            <section class="box" aria-labelledby="create-post-heading">
+                <h2 class="title is-5" id="create-post-heading">Новая публикация</h2>
+                <form action="/posts" method="post">
+                    <div class="field">
+                        <label class="label" for="post-message">Текст публикации</label>
+                        <div class="control">
+                            <textarea class="textarea" id="post-message" name="message" rows="4" maxlength="{{ max_post_length }}" placeholder="Чем поделитесь?" required></textarea>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control"><button class="button is-primary" type="submit">Опубликовать</button></div>
+                    </div>
+                </form>
+            </section>
+
+            <section id="wall" aria-labelledby="wall-heading">
+                <h2 class="title is-4" id="wall-heading">Моя стена</h2>
+                {% if posts %}
                     {% for post in posts %}
-                        <li><article>
-                            <p>{{ post.message }}</p>
-                            <p class="muted">{{ ((post.first_name or '') ~ ' ' ~ (post.last_name or '')) | trim }} · <time datetime="{{ post.created_at.isoformat() }}">{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</time></p>
-                        </article></li>
+                        <article class="box">
+                            <div class="media">
+                                <div class="media-left">
+                                    <figure class="image is-48x48">
+                                        {% if post.avatar_url %}
+                                            <img class="is-rounded" src="{{ post.avatar_url }}" alt="">
+                                        {% else %}
+                                            <div class="avatar-placeholder has-background-link-light has-text-link">{{ (post.first_name or '?')[:1] | upper }}</div>
+                                        {% endif %}
+                                    </figure>
+                                </div>
+                                <div class="media-content">
+                                    <div class="content">
+                                        <p><strong>{{ ((post.first_name or '') ~ ' ' ~ (post.last_name or '')) | trim or current_user.email }}</strong>
+                                            <br><small class="has-text-grey">{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</small></p>
+                                        <p class="post-content">{{ post.message }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     {% endfor %}
-                </ol>
-            {% else %}
-                <p>Пока нет публикаций. Напишите первый пост.</p>
-            {% endif %}
-        </section>
-    {% else %}
-        <section class="panel"><p>Войдите или зарегистрируйтесь, чтобы публиковать записи и общаться.</p><p><a href="/login">Войти</a> · <a href="/signup">Создать аккаунт</a></p></section>
-    {% endif %}
+                {% else %}
+                    <div class="notification is-light">Пока нет публикаций. Напишите первый пост.</div>
+                {% endif %}
+            </section>
+        {% else %}
+            <div class="box">
+                <p class="mb-4">Войдите или зарегистрируйтесь, чтобы публиковать записи и общаться.</p>
+                <a class="button is-primary" href="/login">Войти</a>
+                <a class="button is-light" href="/signup">Создать аккаунт</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}
