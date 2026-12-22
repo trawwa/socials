@@ -44,10 +44,10 @@
             <a class="brand" href="/">Socials</a>
             <div class="nav-links">
                 {% if current_user %}
-                    <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Стена</a>
-                    <a href="/messages" {% if request.path == '/messages' %}aria-current="page"{% endif %}>Сообщения</a>
-                    <a href="/friends" {% if request.path == '/friends' %}aria-current="page"{% endif %}>Друзья</a>
-                    <a href="/profile" {% if request.path == '/profile' %}aria-current="page"{% endif %}>Профиль</a>
+                    <a href="/">Стена</a>
+                    <a href="/messages">Сообщения</a>
+                    <a href="/friends">Друзья</a>
+                    <a href="/profile">Профиль</a>
                     <form class="nav-form" action="/logout" method="post"><button type="submit">Выход</button></form>
                 {% else %}
                     <a href="/login">Войти</a>
