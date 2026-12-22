@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>{% block title %}Socials{% endblock %}</title>
+    <style>
+        :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f3f5f9; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; }
+        a { color: #3157c8; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .site-header { background: #111827; color: #fff; }
+        .navbar { width: min(1080px, calc(100% - 32px)); min-height: 64px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 12px 0; }
+        .brand { color: #fff; font-size: 1.15rem; font-weight: 750; letter-spacing: .02em; }
+        .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .nav-links a, .nav-form button { color: #dbe4f3; font-size: .94rem; }
+        .nav-links a[aria-current="page"] { color: #fff; font-weight: 700; }
+        .nav-form { margin: 0; }
+        .nav-form button { border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; }
+        main { width: min(900px, calc(100% - 32px)); margin: 32px auto; }
+        .panel { margin: 18px 0; padding: 22px; border: 1px solid #e1e6ef; border-radius: 14px; background: #fff; box-shadow: 0 5px 20px rgb(22 34 58 / 4%); }
+        h1 { margin-top: 0; font-size: clamp(1.7rem, 4vw, 2.2rem); }
+        h2 { font-size: 1.2rem; }
+        label { display: block; margin: 12px 0 6px; font-weight: 600; }
+        input, textarea { width: 100%; max-width: 560px; padding: 10px 12px; border: 1px solid #cbd3e1; border-radius: 8px; font: inherit; }
+        textarea { display: block; resize: vertical; }
+        button { margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 8px; background: #3157c8; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+        button:hover { background: #2446aa; }
+        .message-list, .user-list { padding-left: 22px; }
+        .message-list li, .user-list li { margin: 12px 0; }
+        .muted { color: #657189; font-size: .9rem; }
+        .alert { padding: 12px 14px; border-radius: 8px; background: #fff1f0; color: #a12622; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; vertical-align: middle; }
+        footer { width: min(900px, calc(100% - 32px)); margin: 48px auto 24px; color: #7a8497; font-size: .85rem; }
+        @media (max-width: 600px) { .navbar { align-items: flex-start; } .nav-links { gap: 12px; } main { margin-top: 22px; } .panel { padding: 16px; } }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Основная навигация">
+            <a class="brand" href="/">Socials</a>
+            <div class="nav-links">
+                {% if current_user %}
+                    <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Стена</a>
+                    <a href="/messages" {% if request.path == '/messages' %}aria-current="page"{% endif %}>Сообщения</a>
+                    <a href="/friends" {% if request.path == '/friends' %}aria-current="page"{% endif %}>Друзья</a>
+                    <a href="/profile" {% if request.path == '/profile' %}aria-current="page"{% endif %}>Профиль</a>
+                    <form class="nav-form" action="/logout" method="post"><button type="submit">Выход</button></form>
+                {% else %}
+                    <a href="/login">Войти</a>
+                    <a href="/signup">Регистрация</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>Socials · Общение и публикации</footer>
+</body>
+</html>
