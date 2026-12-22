@@ -44,8 +44,19 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
         response = await self.client.get("/")
         self.assertEqual(response.status, 200)
         body = await response.text()
-        self.assertIn("<h1>Главная</h1>", body)
+        self.assertIn("<h1>Стена</h1>", body)
         self.assertIn('href="/login"', body)
+
+    async def test_page_templates_extend_shared_base_layout(self):
+        env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(TEMPLATES_DIR)))
+        page_names = ("index", "login", "signup", "profile", "friends", "messages")
+        for page_name in page_names:
+            with self.subTest(template=page_name):
+                source, _, _ = env.loader.get_source(env, f"{page_name}.html")
+                self.assertIn('{% extends "base.html" %}', source)
+                self.assertIn("{% block content %}", source)
+                env.get_template(f"{page_name}.html")
+        env.get_template("base.html")
 
     async def test_login_route_renders_email_form_and_last_visit(self):
         response = await self.client.get("/login")
@@ -66,10 +77,10 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
     async def test_login_stores_database_user_id_in_session(self):
         user = {"id": 73, "password_hash": "stored-hash"}
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.get_by_email",
+            "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=user),
         ), patch(
-            "app.server_aiohttp.handlers.base.verify_password",
+            "app.server_aiohttp.handlers.auth.verify_password",
             return_value=True,
         ):
             response = await self.client.post(

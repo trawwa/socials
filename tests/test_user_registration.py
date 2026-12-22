@@ -85,7 +85,7 @@ class SignupViewTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_signup_redirects_to_login_after_success(self):
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.create_user",
+            "app.server_aiohttp.handlers.auth.UserModel.create_user",
             new=AsyncMock(return_value={"id": 1}),
         ):
             response = await self.client.post(
@@ -99,7 +99,7 @@ class SignupViewTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_signup_shows_conflict_for_duplicate_email(self):
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.create_user",
+            "app.server_aiohttp.handlers.auth.UserModel.create_user",
             new=AsyncMock(side_effect=asyncpg.UniqueViolationError("duplicate")),
         ):
             response = await self.client.post(

@@ -1,67 +1,35 @@
-<!DOCTYPE html>
-<html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Главная</title>
-    </head>
-    <body>
-        <main>
-            <h1>Главная</h1>
-            {% if current_user %}
-                <p>Вы вошли как {{ current_user.email }}.</p>
-                <a href="/profile">Мой профиль</a>
-                <a href="/friends">Пользователи и друзья</a>
-                <a href="/messages">Личные сообщения</a>
-                {% if current_user.avatar_url %}
-                    <img src="{{ current_user.avatar_url }}" alt="Ваш аватар" width="48" height="48">
-                {% endif %}
-                <form action="/logout" method="post">
-                    <button type="submit">Выйти</button>
-                </form>
+{% extends "base.html" %}
 
-                <section aria-labelledby="create-post-heading">
-                    <h2 id="create-post-heading">Новая публикация</h2>
-                    <form action="/posts" method="post">
-                        <label for="post-message">Текст публикации</label>
-                        <textarea
-                            id="post-message"
-                            name="message"
-                            rows="4"
-                            maxlength="{{ max_post_length }}"
-                            required
-                        ></textarea>
-                        <button type="submit">Опубликовать</button>
-                    </form>
-                </section>
+{% block title %}Стена — Socials{% endblock %}
 
-                <section id="wall" aria-labelledby="wall-heading">
-                    <h2 id="wall-heading">Моя стена</h2>
-                    {% if posts %}
-                        <ol>
-                            {% for post in posts %}
-                                <li>
-                                    <article>
-                                        <p>{{ post.message }}</p>
-                                        <p>
-                                            Автор:
-                                            {{ ((post.first_name or '') ~ ' ' ~ (post.last_name or '')) | trim }}
-                                        </p>
-                                        <time datetime="{{ post.created_at.isoformat() }}">
-                                            {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
-                                        </time>
-                                    </article>
-                                </li>
-                            {% endfor %}
-                        </ol>
-                    {% else %}
-                        <p>Пока нет публикаций. Напишите первый пост.</p>
-                    {% endif %}
-                </section>
+{% block content %}
+    <h1>Стена</h1>
+    {% if current_user %}
+        <p class="muted">Вы вошли как {{ current_user.email }}.</p>
+        <section class="panel" aria-labelledby="create-post-heading">
+            <h2 id="create-post-heading">Новая публикация</h2>
+            <form action="/posts" method="post">
+                <label for="post-message">Текст публикации</label>
+                <textarea id="post-message" name="message" rows="4" maxlength="{{ max_post_length }}" required></textarea>
+                <button type="submit">Опубликовать</button>
+            </form>
+        </section>
+        <section class="panel" id="wall" aria-labelledby="wall-heading">
+            <h2 id="wall-heading">Моя стена</h2>
+            {% if posts %}
+                <ol class="message-list">
+                    {% for post in posts %}
+                        <li><article>
+                            <p>{{ post.message }}</p>
+                            <p class="muted">{{ ((post.first_name or '') ~ ' ' ~ (post.last_name or '')) | trim }} · <time datetime="{{ post.created_at.isoformat() }}">{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</time></p>
+                        </article></li>
+                    {% endfor %}
+                </ol>
             {% else %}
-                <a href="/login">Войти</a>
-                <a href="/signup">Зарегистрироваться</a>
+                <p>Пока нет публикаций. Напишите первый пост.</p>
             {% endif %}
-        </main>
-    </body>
-</html>
+        </section>
+    {% else %}
+        <section class="panel"><p>Войдите или зарегистрируйтесь, чтобы публиковать записи и общаться.</p><p><a href="/login">Войти</a> · <a href="/signup">Создать аккаунт</a></p></section>
+    {% endif %}
+{% endblock %}

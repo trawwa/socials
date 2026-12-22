@@ -1,25 +1,18 @@
-<!DOCTYPE html>
-<html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <title>Вход</title>
-    </head>
-    <body>
-        <main>
-            <h1>Вход</h1>
-            {% if last_visit %}
-            <p id="last-visit">Последнее посещение: {{ last_visit }}</p>
-            {% endif %}
-            <form action="/login" method="post" accept-charset="utf-8"
-                  enctype="application/x-www-form-urlencoded">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required autofocus>
+{% extends "base.html" %}
 
-                <label for="password">Пароль</label>
-                <input id="password" name="password" type="password" required>
+{% block title %}Вход — Socials{% endblock %}
 
-                <button type="submit">Войти</button>
-            </form>
-        </main>
-    </body>
-</html>
+{% block content %}
+    <section class="panel">
+        <h1>Вход</h1>
+        {% if last_visit %}<p class="muted" id="last-visit">Последнее посещение: {{ last_visit }}</p>{% endif %}
+        <form action="/login" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required autofocus>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Войти</button>
+        </form>
+        <p>Нет аккаунта? <a href="/signup">Зарегистрироваться</a></p>
+    </section>
+{% endblock %}

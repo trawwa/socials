@@ -60,7 +60,7 @@ class AuthenticationIntegrationTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_login_rejects_unknown_or_invalid_credentials(self):
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.get_by_email",
+            "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=None),
         ):
             response = await self.client.post(
@@ -76,10 +76,10 @@ class AuthenticationIntegrationTests(unittest.IsolatedAsyncioTestCase):
             "password_hash": "stored-hash",
         }
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.get_by_email",
+            "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=user),
         ), patch(
-            "app.server_aiohttp.handlers.base.verify_password",
+            "app.server_aiohttp.handlers.auth.verify_password",
             return_value=True,
         ), patch(
             "app.server_aiohttp.handlers.base.UserModel.get_by_id",
@@ -105,10 +105,10 @@ class AuthenticationIntegrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_wrong_password_does_not_create_authenticated_session(self):
         user = {"id": 42, "email": "person@example.test", "password_hash": "stored-hash"}
         with patch(
-            "app.server_aiohttp.handlers.base.UserModel.get_by_email",
+            "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=user),
         ), patch(
-            "app.server_aiohttp.handlers.base.verify_password",
+            "app.server_aiohttp.handlers.auth.verify_password",
             return_value=False,
         ):
             response = await self.client.post(

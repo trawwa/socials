@@ -1,34 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Профиль — Socials</title>
-</head>
-<body>
-    <main>
-        <h1>Профиль</h1>
-        <p><a href="/">На главную</a> · <a href="/friends">Пользователи и друзья</a> · <a href="/messages">Личные сообщения</a></p>
-        <section aria-label="Профиль пользователя">
-            <img
-                src="{{ profile_user.avatar_url or '/static/avatars/default.svg' }}"
-                alt="Аватар пользователя"
-                width="160"
-                height="160"
-                style="object-fit: cover; border-radius: 50%;"
-            >
-            <p>{{ profile_user.first_name or '' }} {{ profile_user.last_name or '' }}</p>
-            <p>{{ profile_user.email }}</p>
-        </section>
+{% extends "base.html" %}
 
+{% block title %}Профиль — Socials{% endblock %}
+
+{% block content %}
+    <section class="panel">
+        <h1>Профиль</h1>
+        <img class="avatar" src="{{ profile_user.avatar_url or '/static/avatars/default.svg' }}" alt="Аватар пользователя" width="160" height="160">
+        <p>{{ profile_user.first_name or '' }} {{ profile_user.last_name or '' }}</p>
+        <p class="muted">{{ profile_user.email }}</p>
+    </section>
+    <section class="panel">
+        <h2>Сменить аватар</h2>
         <form action="/profile/avatar" method="post" enctype="multipart/form-data">
-            <label for="avatar">Новый аватар (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
+            <label for="avatar">Изображение (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
             <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
             <button type="submit">Загрузить аватар</button>
         </form>
-        <form action="/logout" method="post">
-            <button type="submit">Выйти</button>
-        </form>
-    </main>
-</body>
-</html>
+    </section>
+{% endblock %}

@@ -1,80 +1,52 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Сообщения — Socials</title>
-</head>
-<body>
-    <main>
-        <h1>Личные сообщения</h1>
-        <p><a href="/">На главную</a> · <a href="/friends">Пользователи и друзья</a> · <a href="/profile">Мой профиль</a></p>
+{% extends "base.html" %}
 
-        {% if error %}
-            <p role="alert">{{ error }}</p>
-        {% endif %}
+{% block title %}Сообщения — Socials{% endblock %}
 
-        <nav aria-label="Почтовые папки">
-            <a href="/messages?box=inbox" {% if active_box == 'inbox' %}aria-current="page"{% endif %}>Входящие ({{ inbox | length }})</a>
-            <a href="/messages?box=outbox" {% if active_box == 'outbox' %}aria-current="page"{% endif %}>Исходящие ({{ outbox | length }})</a>
-        </nav>
-
-        {% if active_box == 'inbox' %}
-            <section aria-labelledby="inbox-heading">
-                <h2 id="inbox-heading">Входящие</h2>
-                {% if inbox %}
-                    <ol>
-                        {% for message in inbox %}
-                            <li>
-                                <article>
-                                    <p><strong>От:</strong> {{ ((message.sender_first_name or '') ~ ' ' ~ (message.sender_last_name or '')) | trim or message.sender_email }}</p>
-                                    <p>{{ message.text }}</p>
-                                    <time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime('%d.%m.%Y %H:%M') }}</time>
-                                </article>
-                            </li>
-                        {% endfor %}
-                    </ol>
-                {% else %}
-                    <p>Входящих сообщений пока нет.</p>
-                {% endif %}
-            </section>
-        {% else %}
-            <section aria-labelledby="outbox-heading">
-                <h2 id="outbox-heading">Исходящие</h2>
-                {% if outbox %}
-                    <ol>
-                        {% for message in outbox %}
-                            <li>
-                                <article>
-                                    <p><strong>Кому:</strong> {{ ((message.recipient_first_name or '') ~ ' ' ~ (message.recipient_last_name or '')) | trim or message.recipient_email }}</p>
-                                    <p>{{ message.text }}</p>
-                                    <time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime('%d.%m.%Y %H:%M') }}</time>
-                                </article>
-                            </li>
-                        {% endfor %}
-                    </ol>
-                {% else %}
-                    <p>Исходящих сообщений пока нет.</p>
-                {% endif %}
-            </section>
-        {% endif %}
-
-        <section aria-labelledby="compose-heading">
-            <h2 id="compose-heading">Написать сообщение</h2>
-            {% if friends %}
-                {% for friend in friends %}
-                    <form action="/messages" method="post">
-                        <input type="hidden" name="recipient_id" value="{{ friend.id }}">
-                        <label for="message-{{ friend.id }}">Сообщение для {{ ((friend.first_name or '') ~ ' ' ~ (friend.last_name or '')) | trim or friend.email }}</label>
-                        <textarea id="message-{{ friend.id }}" name="text" rows="3" maxlength="{{ max_message_length }}" required></textarea>
-                        <button type="submit">Отправить</button>
-                    </form>
-                {% endfor %}
-            {% else %}
-                <p>Сначала добавьте пользователей в друзья, чтобы написать им.</p>
-                <a href="/friends">Найти пользователей</a>
-            {% endif %}
+{% block content %}
+    <h1>Личные сообщения</h1>
+    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+    <nav class="panel" aria-label="Почтовые папки">
+        <a href="/messages?box=inbox" {% if active_box == 'inbox' %}aria-current="page"{% endif %}>Входящие ({{ inbox | length }})</a>
+        · <a href="/messages?box=outbox" {% if active_box == 'outbox' %}aria-current="page"{% endif %}>Исходящие ({{ outbox | length }})</a>
+    </nav>
+    {% if active_box == 'inbox' %}
+        <section class="panel" aria-labelledby="inbox-heading">
+            <h2 id="inbox-heading">Входящие</h2>
+            {% if inbox %}
+                <ol class="message-list">{% for message in inbox %}
+                    <li><article>
+                        <p><strong>От:</strong> {{ ((message.sender_first_name or '') ~ ' ' ~ (message.sender_last_name or '')) | trim or message.sender_email }}</p>
+                        <p>{{ message.text }}</p>
+                        <p class="muted"><time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime('%d.%m.%Y %H:%M') }}</time></p>
+                    </article></li>
+                {% endfor %}</ol>
+            {% else %}<p>Входящих сообщений пока нет.</p>{% endif %}
         </section>
-    </main>
-</body>
-</html>
+    {% else %}
+        <section class="panel" aria-labelledby="outbox-heading">
+            <h2 id="outbox-heading">Исходящие</h2>
+            {% if outbox %}
+                <ol class="message-list">{% for message in outbox %}
+                    <li><article>
+                        <p><strong>Кому:</strong> {{ ((message.recipient_first_name or '') ~ ' ' ~ (message.recipient_last_name or '')) | trim or message.recipient_email }}</p>
+                        <p>{{ message.text }}</p>
+                        <p class="muted"><time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime('%d.%m.%Y %H:%M') }}</time></p>
+                    </article></li>
+                {% endfor %}</ol>
+            {% else %}<p>Исходящих сообщений пока нет.</p>{% endif %}
+        </section>
+    {% endif %}
+    <section class="panel" aria-labelledby="compose-heading">
+        <h2 id="compose-heading">Написать сообщение</h2>
+        {% if friends %}
+            {% for friend in friends %}
+                <form action="/messages" method="post">
+                    <input type="hidden" name="recipient_id" value="{{ friend.id }}">
+                    <label for="message-{{ friend.id }}">Сообщение для {{ ((friend.first_name or '') ~ ' ' ~ (friend.last_name or '')) | trim or friend.email }}</label>
+                    <textarea id="message-{{ friend.id }}" name="text" rows="3" maxlength="{{ max_message_length }}" required></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            {% endfor %}
+        {% else %}<p>Сначала добавьте пользователей в друзья, чтобы написать им.</p><a href="/friends">Найти пользователей</a>{% endif %}
+    </section>
+{% endblock %}
