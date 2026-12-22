@@ -58,6 +58,13 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
                 env.get_template(f"{page_name}.html")
         env.get_template("base.html")
 
+    async def test_base_layout_uses_bulma_and_responsive_navbar(self):
+        base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
+        self.assertIn("bulma@1.0.4/css/bulma.min.css", base)
+        self.assertIn("navbar-burger", base)
+        self.assertIn("navbar-menu", base)
+        self.assertIn("navbar-start", base)
+
     async def test_login_route_renders_email_form_and_last_visit(self):
         response = await self.client.get("/login")
         self.assertEqual(response.status, 200)
