@@ -8,6 +8,7 @@
 <body>
     <main>
         <h1>Профиль</h1>
+        <p><a href="/">На главную</a> · <a href="/friends">Пользователи и друзья</a></p>
         <section aria-label="Профиль пользователя">
             <img
                 src="{{ profile_user.avatar_url or '/static/avatars/default.svg' }}"
@@ -25,7 +26,6 @@
             <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
             <button type="submit">Загрузить аватар</button>
         </form>
-        <p><a href="/">На главную</a></p>
         <form action="/logout" method="post">
             <button type="submit">Выйти</button>
         </form>
