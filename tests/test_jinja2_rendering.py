@@ -80,7 +80,7 @@ class Jinja2RenderingTests(unittest.IsolatedAsyncioTestCase):
             "app.server_aiohttp.handlers.auth.UserModel.get_by_email",
             new=AsyncMock(return_value=user),
         ), patch(
-            "app.server_aiohttp.handlers.base.verify_password",
+            "app.server_aiohttp.handlers.auth.verify_password",
             return_value=True,
         ):
             response = await self.client.post(
