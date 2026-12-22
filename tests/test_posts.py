@@ -76,6 +76,14 @@ class PostHTTPIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.app = web.Application()
         self.app["db"] = self.db
         setup(self.app, create_session_storage("posts-test-secret", environment="test"))
+        self.user_lookup_patch = patch(
+            "app.server_aiohttp.handlers.base.UserModel.get_by_id",
+            new=AsyncMock(return_value={
+                "id": 42, "email": "person@example.test",
+                "first_name": "Иван", "last_name": "Иванов",
+            }),
+        )
+        self.user_lookup_patch.start()
         templates = Path(__file__).resolve().parents[1] / "templates"
         aiohttp_jinja2.setup(
             self.app,
@@ -95,6 +103,7 @@ class PostHTTPIntegrationTests(unittest.IsolatedAsyncioTestCase):
 
     async def asyncTearDown(self):
         await self.client.close()
+        self.user_lookup_patch.stop()
 
     async def test_anonymous_user_cannot_create_post(self):
         response = await self.client.post("/posts", data={"message": "Hello"})
