@@ -3,18 +3,42 @@
 {% block title %}Профиль — Socials{% endblock %}
 
 {% block content %}
-    <section class="panel">
-        <h1>Профиль</h1>
-        <img class="avatar" src="{{ profile_user.avatar_url or '/static/avatars/default.svg' }}" alt="Аватар пользователя" width="160" height="160">
-        <p>{{ profile_user.first_name or '' }} {{ profile_user.last_name or '' }}</p>
-        <p class="muted">{{ profile_user.email }}</p>
-    </section>
-    <section class="panel">
-        <h2>Сменить аватар</h2>
-        <form action="/profile/avatar" method="post" enctype="multipart/form-data">
-            <label for="avatar">Изображение (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
-            <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
-            <button type="submit">Загрузить аватар</button>
-        </form>
-    </section>
+<section class="section">
+    <div class="container">
+        <h1 class="title">Профиль</h1>
+        <div class="columns">
+            <div class="column is-half">
+                <div class="box">
+                    <div class="media">
+                        <div class="media-left">
+                            <figure class="image is-128x128">
+                                {% if profile_user.avatar_url %}
+                                    <img class="is-rounded" src="{{ profile_user.avatar_url }}" alt="Аватар пользователя">
+                                {% else %}
+                                    <div class="avatar-placeholder has-background-link-light has-text-link" style="width:128px;height:128px;font-size:2rem;">{{ (profile_user.first_name or '?')[:1] | upper }}</div>
+                                {% endif %}
+                            </figure>
+                        </div>
+                        <div class="media-content">
+                            <p class="title is-4">{{ profile_user.first_name or '' }} {{ profile_user.last_name or '' }}</p>
+                            <p class="subtitle is-6">{{ profile_user.email }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-half">
+                <div class="box">
+                    <h2 class="title is-5">Сменить аватар</h2>
+                    <form action="/profile/avatar" method="post" enctype="multipart/form-data">
+                        <div class="field">
+                            <label class="label" for="avatar">Изображение (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
+                            <div class="control"><input class="input" id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required></div>
+                        </div>
+                        <div class="field"><div class="control"><button class="button is-primary" type="submit">Загрузить аватар</button></div></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
