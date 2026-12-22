@@ -87,10 +87,27 @@ class UserModel:
         async with db_pool.acquire() as connection:
             return await connection.fetchrow(
                 """
-                SELECT id, email, first_name, last_name, created_at
+                SELECT id, email, first_name, last_name, avatar_url, created_at
                 FROM users
                 WHERE id = $1
                 """,
+                user_id,
+            )
+
+    @staticmethod
+    async def update_avatar_url(db_pool, user_id, avatar_url):
+        """Persist a user's public avatar URL; return the updated row or None."""
+        if not isinstance(avatar_url, str) or not avatar_url.startswith("/static/avatars/"):
+            raise ValueError("Avatar URL must point to a local avatar")
+        async with db_pool.acquire() as connection:
+            return await connection.fetchrow(
+                """
+                UPDATE users
+                SET avatar_url = $1
+                WHERE id = $2
+                RETURNING id, avatar_url
+                """,
+                avatar_url,
                 user_id,
             )
 
