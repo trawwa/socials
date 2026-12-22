@@ -7,7 +7,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 from aiohttp_session import get_session, setup
 
-from app.server_aiohttp.handlers.base import LoginView
+from app.server_aiohttp.handlers.auth import LoginView
 from utils.session import create_session_storage
 
 
