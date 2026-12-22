@@ -4,6 +4,8 @@ from app.server_aiohttp.handlers.base import (
     LogoutView,
     SignupView,
 )
+from app.server_aiohttp.handlers.avatar import AvatarUploadView
+from app.server_aiohttp.handlers.profile import ProfileView
 
 
 def setup_routes(app):
@@ -11,3 +13,5 @@ def setup_routes(app):
     app.router.add_view("/login", LoginView, name="login")
     app.router.add_view("/logout", LogoutView, name="logout")
     app.router.add_view("/signup", SignupView, name="signup")
+    app.router.add_view("/profile", ProfileView, name="profile")
+    app.router.add_view("/profile/avatar", AvatarUploadView, name="avatar_upload")
