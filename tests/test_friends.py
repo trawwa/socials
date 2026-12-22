@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import aiohttp_jinja2
@@ -90,7 +91,7 @@ class FriendsHTTPIntegrationTests(unittest.IsolatedAsyncioTestCase):
             }),
         )
         self.user_lookup_patch.start()
-        templates = __import__("pathlib").Path(__file__).resolve().parents[1] / "templates"
+        templates = Path(__file__).resolve().parents[1] / "templates"
         aiohttp_jinja2.setup(
             self.app,
             loader=jinja2.FileSystemLoader(str(templates)),
@@ -155,6 +156,44 @@ class FriendsHTTPIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status, 302)
         self.assertEqual(response.headers["Location"], "/friends")
         add_friend.assert_awaited_once_with(self.pool, 42, 7)
+
+
+    async def test_self_add_is_rejected_without_database_write(self):
+        await self.client.get("/test-seed")
+        with patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.add_friend",
+            new=AsyncMock(side_effect=ValueError("You cannot add yourself as a friend")),
+        ) as add_friend, patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.get_users",
+            new=AsyncMock(return_value=[]),
+        ), patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.get_friends",
+            new=AsyncMock(return_value=[]),
+        ):
+            response = await self.client.post("/friends", data={"friend_id": "42"})
+
+        self.assertEqual(response.status, 400)
+        self.assertIn("You cannot add yourself", await response.text())
+        add_friend.assert_awaited_once_with(self.pool, 42, 42)
+
+    async def test_duplicate_friend_is_reported_as_conflict(self):
+        import asyncpg
+
+        await self.client.get("/test-seed")
+        with patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.add_friend",
+            new=AsyncMock(side_effect=asyncpg.UniqueViolationError("duplicate")),
+        ), patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.get_users",
+            new=AsyncMock(return_value=[]),
+        ), patch(
+            "app.server_aiohttp.handlers.friends.FriendsModel.get_friends",
+            new=AsyncMock(return_value=[]),
+        ):
+            response = await self.client.post("/friends", data={"friend_id": "7"})
+
+        self.assertEqual(response.status, 409)
+        self.assertIn("уже добавлен в друзья", await response.text())
 
     async def test_invalid_friend_id_is_rejected(self):
         await self.client.get("/test-seed")
