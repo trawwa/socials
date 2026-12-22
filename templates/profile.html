@@ -20,13 +20,13 @@
             <p>{{ profile_user.email }}</p>
         </section>
 
-        <form action="{{ url('avatar_upload') }}" method="post" enctype="multipart/form-data">
+        <form action="/profile/avatar" method="post" enctype="multipart/form-data">
             <label for="avatar">Новый аватар (JPEG, PNG, GIF или WebP; до 5 МБ)</label>
             <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
             <button type="submit">Загрузить аватар</button>
         </form>
-        <p><a href="{{ url('index') }}">На главную</a></p>
-        <form action="{{ url('logout') }}" method="post">
+        <p><a href="/">На главную</a></p>
+        <form action="/logout" method="post">
             <button type="submit">Выйти</button>
         </form>
     </main>
