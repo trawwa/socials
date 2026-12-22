@@ -17,6 +17,45 @@
                 <form action="/logout" method="post">
                     <button type="submit">Выйти</button>
                 </form>
+
+                <section aria-labelledby="create-post-heading">
+                    <h2 id="create-post-heading">Новая публикация</h2>
+                    <form action="/posts" method="post">
+                        <label for="post-message">Текст публикации</label>
+                        <textarea
+                            id="post-message"
+                            name="message"
+                            rows="4"
+                            maxlength="{{ max_post_length }}"
+                            required
+                        ></textarea>
+                        <button type="submit">Опубликовать</button>
+                    </form>
+                </section>
+
+                <section id="wall" aria-labelledby="wall-heading">
+                    <h2 id="wall-heading">Моя стена</h2>
+                    {% if posts %}
+                        <ol>
+                            {% for post in posts %}
+                                <li>
+                                    <article>
+                                        <p>{{ post.message }}</p>
+                                        <p>
+                                            Автор:
+                                            {{ (post.first_name or '') ~ ' ' ~ (post.last_name or '') | trim }}
+                                        </p>
+                                        <time datetime="{{ post.created_at.isoformat() }}">
+                                            {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+                                        </time>
+                                    </article>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p>Пока нет публикаций. Напишите первый пост.</p>
+                    {% endif %}
+                </section>
             {% else %}
                 <a href="/login">Войти</a>
                 <a href="/signup">Зарегистрироваться</a>
